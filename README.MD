@@ -380,17 +380,17 @@ wdsutil /Set-Server /UseDhcpPorts:No /DhcpOption60:Yes
 
 **Action:** The PXE client successfully enters the custom WinPE environment. This image contains the components required for network deployment and Windows 11 hardware validation, including WMI, SecureStartup and PowerShell support.
 
-### Windows 11 Deployed over PXE
-
-![Windows 11 Deployed](img/13-windows11-deployed.png)
-
-**Action:** Windows 11 is successfully installed on the previously empty deployment VM after booting from WDS and launching Windows Setup from the SMB deployment share on `SRV01`.
-
 ### Windows 11 Disk Selection during Network Deployment
 
 ![Windows 11 Disk Selection](img/14-windows11-disk-selection.png)
 
-**Action:** Windows Setup runs from the network deployment source and detects the local VMware NVMe disk, allowing a normal clean installation to continue even though the VM was started without an installation ISO.
+**Action:** Windows Setup is launched from the network deployment share and detects the local VMware NVMe disk. The installation can continue normally even though the deployment VM was started without a locally attached Windows 11 ISO.
+
+### Windows 11 Deployed over PXE
+
+![Windows 11 Deployed](img/13-windows11-deployed.png)
+
+**Action:** Windows 11 is successfully installed on the previously empty deployment VM after booting through WDS, loading the custom WinPE environment, and launching Windows Setup from the SMB deployment share on `SRV01`.
 
 ## 🧪 Validation Commands
 
@@ -510,17 +510,14 @@ Z:\Win11\setup.exe
     ├── 02-active-directory-structure.png
     ├── 03-ad-users-ou.png
     ├── 04-ad-security-groups.png
-    ├── 05-domain-computers.png
-    ├── 06-dhcp-leases.png
-    ├── 07-gpo-management.png
-    ├── 08-gpo-result.png
-    ├── 09-file-server-shares.png
-    ├── 10-network-drives.png
-    ├── 11-intranet.png
-    ├── 12-wds-boot-image.png
-    ├── 13-pxe-boot.png
-    ├── 14-winpe.png
-    ├── 15-winpe-tpm.png
-    ├── 16-windows11-deployed.png
-    └── 17-file-permissions.png
+    ├── 05-dhcp-leases.png
+    ├── 06-gpo-management.png
+    ├── 07-gpo-result.png
+    ├── 08-file-server-shares2.png
+    ├── 9-network-drives.png
+    ├── 10-intranet.png
+    ├── 11-pxe-boot.png
+    ├── 12-winpe.png
+    ├── 13-windows11-deployed.png
+    └── 14-windows11-disk-selection.png
 ```
